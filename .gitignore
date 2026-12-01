@@ -1,6 +1,7 @@
-SETUP-LOCAL-FOLDER.ps1
-GENERATE-ICONS.ps1
-FILE-CHECKLIST.txt
+# Local-only helpers (keep off GitHub Pages / public tree)
+/SETUP-LOCAL-FOLDER.ps1
+/GENERATE-ICONS.ps1
+/FILE-CHECKLIST.txt
 *.gscript
 .DS_Store
 Thumbs.db

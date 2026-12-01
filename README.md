@@ -11,7 +11,12 @@ Static field-tools hub for Trimble technicians — dealer-facing workflows on Gi
 | Path | Purpose |
 |------|---------|
 | `index.html` | **Dealer hub** — category home and tool drill-in |
+| `app.webmanifest` | PWA manifest (icons, theme, standalone display) |
+| `app-icon-*.png`, `apple-touch-icon.png`, `favicon-32.png` | Root PWA / favicon icons referenced by the hub |
 | `assets/` | Shared chrome, workspace API, app access gate, feedback |
+| `assets/brand/app-icon-source.png` | Master 512×512 app icon for regenerating root icons |
+| `assets/brand/` | Trimble header/PDF brand logos |
+| `scripts/GENERATE-ICONS.ps1` | Regenerates root icons from `assets/brand/app-icon-source.png` |
 | `groundworks/pd25/` | PD25 guided workflow + measure-up calculator |
 | `measure-up/ctl/` | Siteworks CTL measure-up calculator |
 | `pre-inspection/` | Machine wear / pre-install report |
@@ -20,6 +25,16 @@ Static field-tools hub for Trimble technicians — dealer-facing workflows on Gi
 | `trimble-internal/` | **Not for public deploy** — TMC bench crane, GW CSV formatter |
 | `google-workspace/` | Apps Script backend (`Code.gs`) + deploy guide |
 | `docs/DEALER-APP.md` | Dealer architecture and deploy checklist |
+
+### App icons
+
+Replace `assets/brand/app-icon-source.png` with a new 512×512 master, then run:
+
+```powershell
+.\scripts\GENERATE-ICONS.ps1
+```
+
+That refreshes the six root PNGs listed in `app.webmanifest` / `index.html`. Root copies of `GENERATE-ICONS.ps1`, `SETUP-LOCAL-FOLDER.ps1`, and `FILE-CHECKLIST.txt` stay gitignored as local-only helpers.
 
 ---
 
